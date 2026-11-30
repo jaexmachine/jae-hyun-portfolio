@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="public/repo-preview.svg" alt="Preview of Jae Hyun Tukushima’s portfolio" width="100%" />
+<img src="public/repo-preview.svg" alt="Jae Hyun Tukushima portfolio interface" width="100%" />
 
 # Jae Hyun Tukushima · Portfolio
 
-### A scroll-driven interface, assembled one scene at a time.
+### A portfolio built like a thoughtful digital experience.
 
 <p>
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-0B1428?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-0B1428?style=flat-square&logo=react&logoColor=61DAFB">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white">
-  <img alt="GSAP ScrollTrigger" src="https://img.shields.io/badge/GSAP-ScrollTrigger-83B6FF?style=flat-square&logo=greensock&logoColor=0B1428">
   <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=0B1428">
 </p>
 
@@ -17,37 +17,35 @@
 
 ---
 
-## One page, composed as a journey
+## A clear path through the work
 
-The portfolio unfolds through a connected sequence of scenes: an opening frame, selected work, a personal profile, a timeline, milestones, and a closing contact scene. A compact navigation keeps the full journey within reach while the page remains one continuous scroll.
+The site pairs a concise landing experience with standalone project pages. Visitors can move from the home page into a focused case study, explore its structure, then continue to the next project or return to the full collection.
 
-## The scroll is the timeline
+## Designed as a system
 
-Each animated scene holds in place while its sequence unfolds. Simulated agents select real page elements, size their frames to fit, and reveal each piece where it belongs. The scroll position controls the pacing, so visitors can move through the build at their own speed.
+- **Dedicated project routes** give each case study its own page, visual identity, and navigation.
+- **Shared project data** keeps project cards, page details, metadata, and next-project links in sync.
+- **A consistent shell** carries the navigation, theme, responsive menu, and interaction language across every route.
+- **A considered motion layer** uses subtle scroll reveals, a custom rocket cursor, and a pointer-responsive gravity field.
+- **A flexible visual system** brings navy, cream, and coral together across light and dark themes.
 
-Finished scenes stay assembled when visitors scroll back. On touch devices or with reduced motion enabled, the page opens in its completed layout.
+## Experience map
 
-## A system behind the scenes
-
-| Element | What it brings to the experience |
+| Route | Structure |
 | --- | --- |
-| **Scene framework** | Consistent layouts, progress markers, and selection overlays across the page. |
-| **Scroll choreography** | Pinned, reversible sequences that follow the visitor’s scroll position. |
-| **Measured selection** | Frames that track the size and position of real page elements. |
-| **Project details** | Inline expansions that keep visitors in the flow of the page. |
-| **Navigation** | Section links that track the active scene and respond to scroll direction. |
-| **Responsive motion** | A complete touch layout, reduced-motion support, and desktop-only pointer effects. |
+| `/` | Single-page portfolio with anchored sections for work, profile, journey, and contact. |
+| `/projects/[slug]` | Focused project case study with overview, approach, current state, and onward navigation. |
 
-## Designed as a complete interface
+## Built for real screens
 
-The visual system pairs navy, cream, and selective coral accents with light and dark themes. Navigation, project disclosures, buttons, cursor effects, and the background grid each respond to input without competing with the content.
+Layouts adapt from wide desktop to narrow mobile, with a compact navigation menu for smaller screens. Motion respects reduced-motion preferences, while the core navigation and page structure remain available without pointer effects.
 
 ## Built with
 
-**Next.js 16** · **React 19** · **TypeScript** · **Tailwind CSS 4** · **GSAP ScrollTrigger** · **Custom CSS**
+**Next.js 16** · **React 19** · **TypeScript** · **Tailwind CSS 4** · **CSS** · **Intersection Observer**
 
 <div align="center">
 
-*Measured, assembled, and set in motion.*
+*A flexible structure, with every detail in its place.*
 
 </div>
