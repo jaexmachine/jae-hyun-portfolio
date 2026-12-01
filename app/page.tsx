@@ -49,11 +49,11 @@ export default function Home() {
       <div className="hero-grid">
         <div className="hero-copy">
           <SceneTag n="01">PERSONAL PROFILE</SceneTag>
-          <h1 data-reveal>Making sense<br />of <span className="hero-emphasis">what’s next.</span></h1>
-          <div className="hero-essentials" data-reveal>
-            <p className="eyebrow">COMPUTER SCIENCE · AI SPECIALIZATION</p>
-            <p className="hero-description">I turn complex data into clear tools and insights people can act on.</p>
-            <div className="hero-buttons"><a className="button button-primary" href="#research">Explore my work <Arrow /></a><a className="button button-quiet" href="#about">A little about me <span>↘</span></a></div>
+          <h1>Making sense<br />of <span className="hero-emphasis">what’s next.</span></h1>
+          <div className="hero-essentials">
+            <p className="eyebrow" data-reveal>COMPUTER SCIENCE · AI SPECIALIZATION</p>
+            <p className="hero-description" data-reveal>I turn complex data into clear tools and insights people can act on.</p>
+            <div className="hero-buttons" data-reveal><a className="button button-primary" href="#research">Explore my work <Arrow /></a><a className="button button-quiet" href="#about">A little about me <span>↘</span></a></div>
           </div>
           <div className="hero-footnote" data-reveal><span>SCROLL TO EXPLORE THE WORK</span><span className="scroll-line" /></div>
         </div>

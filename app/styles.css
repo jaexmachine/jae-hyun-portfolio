@@ -496,10 +496,17 @@ html[data-theme="light"] .button-quiet:hover{border-color:var(--ink);background:
 @media(max-width:680px){.case-study{padding:19px 0 48px;min-height:calc(100svh - 65px)}.case-wrap{width:calc(100% - 36px)}.case-hero{gap:23px;padding:38px 0 28px}.case-eyebrow{font-size:8px}.case-title-block h1{font-size:clamp(39px,12vw,58px);margin:24px 0 13px}.case-title-block>p{font-size:13px}.case-visual{min-height:245px}.case-facts{grid-template-columns:1fr 1fr;padding:15px 0;gap:16px 12px}.case-facts dt{font-size:7px;margin-bottom:7px}.case-facts dd{font-size:10px}.case-fact-stack{grid-column:1/-1}.case-fact-stack dd span{font-size:7px}.case-sections{margin-top:16px}.case-section{grid-template-columns:1fr;gap:10px;padding:23px 0}.case-section-label{font-size:7px}.case-section h2{font-size:26px}.case-section p{font-size:12px}.case-state-section>div:last-child{padding:15px}.case-next-project{align-items:flex-start;flex-direction:column;gap:13px}.case-next-project a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.case-orbit{animation:none}}
 
-[data-reveal].is-revealed{animation:section-enter .48s cubic-bezier(.2,.7,.2,1) both}
-@keyframes section-enter{from{opacity:.55;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 html[data-theme="light"] .case-visual{background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--case-accent) 12%,var(--panel)),var(--panel) 76%)}
 html[data-theme="light"] .case-visual-grid{background-image:linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px)}
 html[data-theme="light"] .case-orbit{border-color:color-mix(in srgb,var(--case-accent) 48%,transparent)}
 html[data-theme="light"] .case-visual-core{background:var(--panel);color:var(--ink)}
-@media(prefers-reduced-motion:reduce){[data-reveal].is-revealed{animation:none}}
+
+/* Scroll-driven agent build: keep completed content crisp and the selection frame on-brand. */
+[data-swarm-intro-pending]{filter:none!important}
+[data-swarm-intro-pending]:focus-within{opacity:1!important;pointer-events:auto!important}
+.swarm-intro-layer{z-index:109!important}
+.swarm-intro-box{border-color:var(--action)!important;box-shadow:0 0 16px rgba(var(--action-rgb),.14)}
+.swarm-intro-badge{background:var(--action)!important;color:var(--bg)!important}
+.swarm-intro-skip{border-color:var(--action)!important;border-radius:3px!important;background:var(--panel)!important;color:var(--ink)!important;opacity:.96!important;font:8px var(--mono)!important;letter-spacing:.04em!important;text-transform:none!important;transition:background .2s,color .2s,transform .2s!important}
+.swarm-intro-skip:hover{background:var(--action)!important;color:var(--bg)!important;transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.swarm-intro-layer,.swarm-intro-skip{display:none!important}}

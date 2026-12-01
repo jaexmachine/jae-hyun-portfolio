@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { swarmIntro } from "swarm-intro";
 import CustomCursor from "./CustomCursor";
 import GravityGrid from "./GravityGrid";
+
+const SWARM_COMPLETE_KEY = "jae-portfolio-swarm-build-complete";
 
 export default function PortfolioShell({ children }: { children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -128,18 +131,42 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
     }, { rootMargin: "-42% 0px -48% 0px", threshold: 0 });
     sections.forEach((section) => navObserver.observe(section));
 
-    const revealTargets = rootElement?.querySelectorAll<HTMLElement>("[data-reveal]") ?? [];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const revealObserver = !reducedMotion && "IntersectionObserver" in window
-      ? new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-revealed");
-            revealObserver?.unobserve(entry.target);
-          });
-        }, { rootMargin: "0px 0px -36px 0px", threshold: 0.08 })
-      : null;
-    revealTargets.forEach((target) => revealObserver?.observe(target));
+    let swarmComplete = false;
+    try {
+      swarmComplete = window.sessionStorage.getItem(SWARM_COMPLETE_KEY) === "true";
+    } catch {
+      // Storage can be unavailable in private or restricted browsing contexts.
+    }
+    const themeTokens = getComputedStyle(document.documentElement);
+    let swarm: ReturnType<typeof swarmIntro> | null = null;
+    let disposed = false;
+    if (!swarmComplete && rootElement) {
+      swarm = swarmIntro({
+        root: rootElement,
+        targets: "[data-reveal]",
+        cursors: window.innerWidth < 680 ? 2 : 3,
+        maxCursors: window.innerWidth < 680 ? 3 : 4,
+        speed: 0.78,
+        logo: false,
+        color: themeTokens.getPropertyValue("--action").trim(),
+        background: themeTokens.getPropertyValue("--bg").trim(),
+        skipButton: "Skip build ↗",
+        respectReducedMotion: true,
+        onComplete: () => {
+          if (disposed) return;
+          try {
+            window.sessionStorage.setItem(SWARM_COMPLETE_KEY, "true");
+          } catch {
+            // The build still completes when storage is unavailable.
+          }
+          const status = rootElement.querySelector<HTMLElement>("[data-swarm-status]");
+          if (status) status.textContent = "Portfolio build complete.";
+        },
+      });
+      const status = rootElement.querySelector<HTMLElement>("[data-swarm-status]");
+      if (status) status.textContent = "Portfolio build simulation in progress. Press Escape or choose Skip build to reveal everything.";
+    }
 
     const supportsHover = window.matchMedia("(pointer: fine) and (any-hover: hover)").matches;
     const enablePointerEffects = () => setPointerEffectsReady(true);
@@ -153,9 +180,10 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
     window.addEventListener("scroll", updateNav, { passive: true });
 
     return () => {
+      disposed = true;
       window.clearTimeout(toastTimer);
       navObserver.disconnect();
-      revealObserver?.disconnect();
+      swarm?.destroy();
       document.removeEventListener("click", onClick);
       document.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", updateNav);
@@ -167,6 +195,7 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
     {pointerEffectsReady && <GravityGrid />}
     <div className="ambient-orb orb-a" /><div className="ambient-orb orb-b" />
     {children}
+    <span className="sr-only" role="status" aria-live="polite" data-swarm-status />
     <div className="toast" role="status" aria-live="polite"><span className="toast-message" /><span aria-hidden="true">✓</span></div>
     {pointerEffectsReady && <CustomCursor />}
   </main>;

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./styles.css";
+
+const swarmPreload = `(function(){try{if(sessionStorage.getItem("jae-portfolio-swarm-build-complete")==="true"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var d=document.documentElement;d.setAttribute("data-swarm-intro","");var s=document.createElement("style");s.id="swarm-intro-preload";s.textContent="html[data-swarm-intro] [data-reveal]{visibility:hidden;opacity:0;pointer-events:none;animation:swarm-intro-failsafe 0s 4s forwards}@keyframes swarm-intro-failsafe{to{opacity:1;visibility:visible}}";document.head.appendChild(s)}catch(e){}})();`;
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,7 +28,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={inter.variable}><body>
+  return <html lang="en" className={inter.variable} suppressHydrationWarning><head>
+    <Script id="portfolio-swarm-gate" strategy="beforeInteractive">{swarmPreload}</Script>
+  </head><body>
     {children}
   </body></html>;
 }
