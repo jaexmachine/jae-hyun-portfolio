@@ -5,8 +5,6 @@ import { swarmIntro } from "swarm-intro";
 import CustomCursor from "./CustomCursor";
 import GravityGrid from "./GravityGrid";
 
-const SWARM_COMPLETE_KEY = "jae-portfolio-swarm-build-complete";
-
 export default function PortfolioShell({ children }: { children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const [pointerEffectsReady, setPointerEffectsReady] = useState(false);
@@ -132,22 +130,16 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
     sections.forEach((section) => navObserver.observe(section));
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let swarmComplete = false;
-    try {
-      swarmComplete = window.sessionStorage.getItem(SWARM_COMPLETE_KEY) === "true";
-    } catch {
-      // Storage can be unavailable in private or restricted browsing contexts.
-    }
     const themeTokens = getComputedStyle(document.documentElement);
     let swarm: ReturnType<typeof swarmIntro> | null = null;
     let disposed = false;
-    if (!swarmComplete && rootElement) {
+    if (rootElement) {
       swarm = swarmIntro({
         root: rootElement,
         targets: "[data-reveal]",
         cursors: window.innerWidth < 680 ? 2 : 3,
         maxCursors: window.innerWidth < 680 ? 3 : 4,
-        speed: 0.78,
+        speed: 0.3,
         logo: false,
         color: themeTokens.getPropertyValue("--action").trim(),
         background: themeTokens.getPropertyValue("--bg").trim(),
@@ -155,11 +147,6 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
         respectReducedMotion: true,
         onComplete: () => {
           if (disposed) return;
-          try {
-            window.sessionStorage.setItem(SWARM_COMPLETE_KEY, "true");
-          } catch {
-            // The build still completes when storage is unavailable.
-          }
           const status = rootElement.querySelector<HTMLElement>("[data-swarm-status]");
           if (status) status.textContent = "Portfolio build complete.";
         },
