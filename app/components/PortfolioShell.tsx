@@ -137,9 +137,9 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
       swarm = swarmIntro({
         root: rootElement,
         targets: "[data-reveal]",
-        cursors: window.innerWidth < 680 ? 2 : 3,
-        maxCursors: window.innerWidth < 680 ? 3 : 4,
-        speed: 0.3,
+        cursors: window.innerWidth < 680 ? 2 : 4,
+        maxCursors: window.innerWidth < 680 ? 5 : 8,
+        speed: 0.72,
         logo: false,
         color: themeTokens.getPropertyValue("--action").trim(),
         background: themeTokens.getPropertyValue("--bg").trim(),
